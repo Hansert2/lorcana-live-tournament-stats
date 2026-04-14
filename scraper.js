@@ -48,6 +48,20 @@ function getJSON(url) {
   });
 }
 
+/** Runs async task functions with at most `limit` running at the same time. */
+async function runWithConcurrency(tasks, limit) {
+  const results = new Array(tasks.length);
+  let next = 0;
+  async function worker() {
+    while (next < tasks.length) {
+      const i = next++;
+      results[i] = await tasks[i]();
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));
+  return results;
+}
+
 /** Fetches all pages of a paginated endpoint and returns a flat results array. */
 async function getAllPages(baseUrl, pageSize = 100) {
   let page = 1;
@@ -94,7 +108,7 @@ async function fetchRoundPairings(roundId, roundNumber) {
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
-async function scrapeEvent(eventId) {
+async function scrapeEvent(eventId, existingData = null) {
   const event = await fetchEvent(eventId);
 
   // Collect all round objects across all phases
@@ -109,18 +123,40 @@ async function scrapeEvent(eventId) {
   // Fetch roster
   const roster = await fetchRoster(eventId);
 
-  // Fetch standings + pairings for each round that has data
+  // Fetch standings + pairings for each round that has data.
+  // Completed rounds are skipped when we already have their data (incremental refresh).
   const standingsByRound = {};
   const pairingsByRound  = {};
 
+  const roundTasks = [];
   for (const round of rounds) {
+    const complete = round.status === 'COMPLETE';
+
     if (round.standings_status === 'GENERATED') {
-      standingsByRound[round.round_number] = await fetchRoundStandings(round.id, round.round_number);
+      if (complete && existingData?.standings?.[round.round_number]) {
+        standingsByRound[round.round_number] = existingData.standings[round.round_number];
+        log(`Reusing standings for round ${round.round_number} (complete)`);
+      } else {
+        roundTasks.push(async () => {
+          standingsByRound[round.round_number] = await fetchRoundStandings(round.id, round.round_number);
+        });
+      }
     }
+
     if (round.pairings_status === 'GENERATED') {
-      pairingsByRound[round.round_number] = await fetchRoundPairings(round.id, round.round_number);
+      if (complete && existingData?.pairings?.[round.round_number]) {
+        pairingsByRound[round.round_number] = existingData.pairings[round.round_number];
+        log(`Reusing pairings for round ${round.round_number} (complete)`);
+      } else {
+        roundTasks.push(async () => {
+          pairingsByRound[round.round_number] = await fetchRoundPairings(round.id, round.round_number);
+        });
+      }
     }
   }
+
+  log(`Fetching ${roundTasks.length} round endpoint(s) with concurrency 5…`);
+  await runWithConcurrency(roundTasks, 5);
 
   // Determine the "current" round (highest completed or in-progress)
   const currentRound = rounds

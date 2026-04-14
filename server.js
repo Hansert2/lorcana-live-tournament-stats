@@ -15,16 +15,37 @@ const { scrapeEvent } = require('./scraper');
 const app  = express();
 const PORT = process.env.PORT || 3000;
 
-// ─── Simple in-memory cache ───────────────────────────────────────────────────
+// ─── Cache + in-flight deduplication ─────────────────────────────────────────
 const CACHE_TTL_MS = 30 * 1000; // 30 seconds — fine for live tournament data
-const cache = new Map(); // eventId → { data, fetchedAt }
+const cache    = new Map(); // eventId → { data, fetchedAt }
+const inFlight = new Map(); // eventId → Promise  (deduplicates concurrent fetches)
 
 async function getCachedEvent(eventId) {
+  // Serve from cache while still fresh
   const hit = cache.get(eventId);
   if (hit && Date.now() - hit.fetchedAt < CACHE_TTL_MS) return hit.data;
-  const data = await scrapeEvent(eventId);
-  cache.set(eventId, { data, fetchedAt: Date.now() });
-  return data;
+
+  // If a fetch is already running for this event, wait for it instead of
+  // starting a duplicate — this prevents the "thundering herd" of parallel
+  // refreshes that shows up in the logs when a long fetch outlasts the TTL.
+  if (inFlight.has(eventId)) return inFlight.get(eventId);
+
+  // Pass stale data so scrapeEvent can skip completed rounds (incremental refresh)
+  const staleData = hit?.data ?? null;
+
+  const promise = scrapeEvent(eventId, staleData)
+    .then((data) => {
+      cache.set(eventId, { data, fetchedAt: Date.now() });
+      inFlight.delete(eventId);
+      return data;
+    })
+    .catch((err) => {
+      inFlight.delete(eventId);
+      throw err;
+    });
+
+  inFlight.set(eventId, promise);
+  return promise;
 }
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
