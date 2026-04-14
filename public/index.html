@@ -903,8 +903,9 @@ function renderStandings() {
   }
 
   rows.forEach((row, i) => {
-    const rank = row.rank ?? (i + 1);
-    const uid  = row.player?.id ?? row.id;
+    const rank   = row.rank ?? (i + 1);
+    const uid    = row.player?.id ?? row.id;
+    const flag   = countryFlag(playerIndex.get(uid)?.countryCode);
     // Prefer the player tag (user_event_status.best_identifier) over the real name
     const name = row.user_event_status?.best_identifier ?? row.player?.best_identifier ?? '—';
     // match_record is the round-specific snapshot; record reflects current live data
@@ -923,7 +924,7 @@ function renderStandings() {
         </div>
       </td>
       <td>
-        <div class="player-name player-link" onclick="openPlayerSpotlight(${uid})">${esc(name)}</div>
+        <div class="player-name player-link" onclick="openPlayerSpotlight(${uid})">${flag ? `<span title="${esc(playerIndex.get(uid)?.countryCode)}" style="margin-right:0.3em">${flag}</span>` : ''}${esc(name)}</div>
       </td>
       <td class="num">
         <span class="record-chip">
@@ -999,6 +1000,7 @@ function renderPairingPlayer(pmr, match) {
 
   const name     = pmr.user_event_status?.best_identifier ?? pmr.player?.best_identifier ?? '—';
   const playerId = pmr.player?.id;
+  const flag     = countryFlag(playerIndex.get(playerId)?.countryCode);
   const result   = getResult(playerId, match);
   const resultHtml = result
     ? `<span class="result-badge ${result.cls}">${result.label}</span>`
@@ -1010,7 +1012,7 @@ function renderPairingPlayer(pmr, match) {
 
   return `
     <div class="pairing-player">
-      <span class="pairing-player-name${playerId != null ? ' player-link' : ''}"${nameStyle}${clickAttr}>${esc(name)}</span>
+      <span class="pairing-player-name${playerId != null ? ' player-link' : ''}"${nameStyle}${clickAttr}>${flag ? `<span style="margin-right:0.25em">${flag}</span>` : ''}${esc(name)}</span>
       ${resultHtml}
     </div>
   `;
@@ -1080,13 +1082,14 @@ function filterRoster() {
     const initials = name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
 
     const uid  = r.user?.id;
+    const flag = countryFlag(r.user?.country_code);
     const card = document.createElement('div');
     card.className = 'roster-card' + (uid != null ? ' player-link' : '');
     if (uid != null) card.addEventListener('click', () => openPlayerSpotlight(uid));
     card.innerHTML = `
       <div class="avatar-placeholder">${esc(initials)}</div>
       <div class="roster-info">
-        <div class="roster-name">${esc(name)}</div>
+        <div class="roster-name">${flag ? `<span style="margin-right:0.3em">${flag}</span>` : ''}${esc(name)}</div>
         <div class="roster-record">${record} · ${pts} pts</div>
       </div>
       <div class="status-dot ${status}" title="${r.registration_status ?? ''}"></div>
@@ -1146,6 +1149,14 @@ function hideError() {
 }
 
 // ─── Formatters ───────────────────────────────────────────────────────────────
+/** Convert a 2-letter ISO country code to a flag emoji, or '' if unavailable. */
+function countryFlag(code) {
+  if (!code || code.length !== 2) return '';
+  const base = 0x1F1E6 - 65; // Regional Indicator Symbol A = U+1F1E6; 'A' = 65
+  return String.fromCodePoint(code.toUpperCase().charCodeAt(0) + base)
+       + String.fromCodePoint(code.toUpperCase().charCodeAt(1) + base);
+}
+
 function fmtPct(val) {
   if (val == null) return '—';
   return (val * 100).toFixed(1) + '%';
@@ -1177,6 +1188,7 @@ function buildPlayerIndex() {
     playerIndex.set(uid, {
       tag:         r.best_identifier || r.user?.best_identifier || '?',
       accountName: r.user?.best_identifier || '',
+      countryCode: r.user?.country_code || null,
       userId:      uid,
       rosterEntry: r,
       matchHistory:     [],
@@ -1215,11 +1227,11 @@ function buildPlayerIndex() {
       const name2 = p2 ? (p2.user_event_status?.best_identifier ?? p2.player?.best_identifier ?? 'BYE') : 'BYE';
 
       if (id1 != null) {
-        if (!playerIndex.has(id1)) playerIndex.set(id1, { tag: name1, accountName: '', userId: id1, matchHistory: [], standingsHistory: [] });
+        if (!playerIndex.has(id1)) playerIndex.set(id1, { tag: name1, accountName: '', countryCode: p1.player?.country_code || null, userId: id1, matchHistory: [], standingsHistory: [] });
         playerIndex.get(id1).matchHistory.push({ round, opponentId: id2, opponentName: name2, result: getResult(id1, match), table: match.table_number, match });
       }
       if (id2 != null) {
-        if (!playerIndex.has(id2)) playerIndex.set(id2, { tag: name2, accountName: '', userId: id2, matchHistory: [], standingsHistory: [] });
+        if (!playerIndex.has(id2)) playerIndex.set(id2, { tag: name2, accountName: '', countryCode: p2?.player?.country_code || null, userId: id2, matchHistory: [], standingsHistory: [] });
         playerIndex.get(id2).matchHistory.push({ round, opponentId: id1, opponentName: name1, result: getResult(id2, match), table: match.table_number, match });
       }
     }
@@ -1286,8 +1298,9 @@ function openPlayerSpotlight(userId) {
       const resultHtml = result
         ? `<span class="result-badge ${result.cls}">${result.label}</span>`
         : '<span style="color:var(--text-faint)">—</span>';
+      const oppFlag = countryFlag(playerIndex.get(opponentId)?.countryCode);
       const oppHtml = opponentId != null
-        ? `<span class="player-link" onclick="openPlayerSpotlight(${opponentId})">${esc(opponentName)}</span>`
+        ? `<span class="player-link" onclick="openPlayerSpotlight(${opponentId})">${oppFlag ? `<span style="margin-right:0.25em">${oppFlag}</span>` : ''}${esc(opponentName)}</span>`
         : esc(opponentName);
       return `
         <tr>
@@ -1304,7 +1317,7 @@ function openPlayerSpotlight(userId) {
   modal.innerHTML = `
     <div class="spotlight-header">
       <div class="spotlight-title">
-        <div class="spotlight-tag">${esc(player.tag)}</div>
+        <div class="spotlight-tag">${countryFlag(player.countryCode) ? `<span style="margin-right:0.4em">${countryFlag(player.countryCode)}</span>` : ''}${esc(player.tag)}</div>
         ${player.accountName && player.accountName !== player.tag
           ? `<div class="spotlight-real-name">${esc(player.accountName)}</div>`
           : ''}
