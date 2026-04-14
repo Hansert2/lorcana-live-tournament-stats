@@ -1,0 +1,973 @@
+{
+  "eventId": 495144,
+  "name": "Weekly Play",
+  "store": {
+    "id": 4735,
+    "name": "The Forge",
+    "full_address": "230 Pioneer Trail, Chaska, MN, 55318, US",
+    "administrative_area_level_1_short": "MN",
+    "country": "US",
+    "website": "https://www.theforgemn.com/",
+    "latitude": 44.82875500000001,
+    "longitude": -93.5974731
+  },
+  "address": "230 Pioneer Trail, Chaska, MN, 55318, US",
+  "startDatetime": "2026-04-12T23:00:00+00:00",
+  "endDatetime": null,
+  "timezone": "America/Chicago",
+  "eventStatus": "SCHEDULED",
+  "displayStatus": "inProgress",
+  "gameType": "LORCANA",
+  "eventType": "LOCALS",
+  "eventFormat": "OTHER",
+  "capacity": 8,
+  "playerCount": 4,
+  "numberOfRounds": null,
+  "tiebreakers": [
+    "opponent_match_win_percentage",
+    "game_win_percentage",
+    "opponent_game_win_percentage"
+  ],
+  "phases": [
+    {
+      "id": 390930,
+      "name": "Phase 1",
+      "status": "IN_PROGRESS",
+      "roundType": "SWISS",
+      "totalRounds": 3,
+      "rounds": [
+        {
+          "id": 682066,
+          "round_number": 1,
+          "final_round_in_event": false,
+          "pairings_status": "GENERATED",
+          "standings_status": "GENERATED",
+          "round_type": "PLAY_VS_OPPONENT",
+          "status": "COMPLETE"
+        },
+        {
+          "id": 682067,
+          "round_number": 2,
+          "final_round_in_event": false,
+          "pairings_status": "GENERATED",
+          "standings_status": "GENERATED",
+          "round_type": "PLAY_VS_OPPONENT",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": 682068,
+          "round_number": 3,
+          "final_round_in_event": false,
+          "pairings_status": "GENERATED",
+          "standings_status": "NOT_GENERATED",
+          "round_type": "PLAY_VS_OPPONENT",
+          "status": "UPCOMING"
+        }
+      ]
+    }
+  ],
+  "currentRound": {
+    "roundNumber": 2,
+    "status": "IN_PROGRESS",
+    "id": 682067
+  },
+  "standings": {
+    "1": [
+      {
+        "player": {
+          "id": 62785,
+          "best_identifier": "Paul Y"
+        },
+        "user_event_status": {
+          "id": 2921674,
+          "matches_won": 2,
+          "matches_drawn": 0,
+          "matches_lost": 0,
+          "total_match_points": 6,
+          "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26",
+          "registration_status": "COMPLETE",
+          "best_identifier": "ChaskaPaul",
+          "user": {
+            "id": 62785,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 1,
+        "id": 62785,
+        "rank": 1,
+        "record": "2-0-0",
+        "match_record": "1-0-0",
+        "match_points": 3,
+        "opponent_match_win_percentage": 0.33,
+        "game_win_percentage": 1,
+        "opponent_game_win_percentage": 0.33,
+        "points": 3
+      },
+      {
+        "player": {
+          "id": 249452,
+          "best_identifier": "Grant K"
+        },
+        "user_event_status": {
+          "id": 2921664,
+          "matches_won": 1,
+          "matches_drawn": 0,
+          "matches_lost": 1,
+          "total_match_points": 3,
+          "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26",
+          "registration_status": "COMPLETE",
+          "best_identifier": "Grant K",
+          "user": {
+            "id": 249452,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 1,
+        "id": 249452,
+        "rank": 2,
+        "record": "1-1-0",
+        "match_record": "1-0-0",
+        "match_points": 3,
+        "opponent_match_win_percentage": 0.33,
+        "game_win_percentage": 0.66666667,
+        "opponent_game_win_percentage": 0.33333333,
+        "points": 3
+      },
+      {
+        "player": {
+          "id": 68551,
+          "best_identifier": "Cody P"
+        },
+        "user_event_status": {
+          "id": 2921687,
+          "matches_won": 1,
+          "matches_drawn": 0,
+          "matches_lost": 1,
+          "total_match_points": 3,
+          "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26",
+          "registration_status": "COMPLETE",
+          "best_identifier": "Jak Roto",
+          "user": {
+            "id": 68551,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 1,
+        "id": 68551,
+        "rank": 3,
+        "record": "1-1-0",
+        "match_record": "0-1-0",
+        "match_points": 0,
+        "opponent_match_win_percentage": 1,
+        "game_win_percentage": 0.33333333,
+        "opponent_game_win_percentage": 0.66666667,
+        "points": 0
+      },
+      {
+        "player": {
+          "id": 220062,
+          "best_identifier": "Ruby Guest R"
+        },
+        "user_event_status": {
+          "id": 2921685,
+          "matches_won": 0,
+          "matches_drawn": 0,
+          "matches_lost": 2,
+          "total_match_points": 0,
+          "full_profile_picture_url": null,
+          "registration_status": "COMPLETE",
+          "best_identifier": "Ruby Guest R",
+          "user": {
+            "id": 220062,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 1,
+        "id": 220062,
+        "rank": 4,
+        "record": "0-2-0",
+        "match_record": "0-1-0",
+        "match_points": 0,
+        "opponent_match_win_percentage": 1,
+        "game_win_percentage": 0.33,
+        "opponent_game_win_percentage": 1,
+        "points": 0
+      }
+    ],
+    "2": [
+      {
+        "player": {
+          "id": 62785,
+          "best_identifier": "Paul Y"
+        },
+        "user_event_status": {
+          "id": 2921674,
+          "matches_won": 2,
+          "matches_drawn": 0,
+          "matches_lost": 0,
+          "total_match_points": 6,
+          "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26",
+          "registration_status": "COMPLETE",
+          "best_identifier": "ChaskaPaul",
+          "user": {
+            "id": 62785,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 2,
+        "id": 62785,
+        "rank": 1,
+        "record": "2-0-0",
+        "match_record": "2-0-0",
+        "match_points": 6,
+        "opponent_match_win_percentage": 0.415,
+        "game_win_percentage": 1,
+        "opponent_game_win_percentage": 0.365,
+        "points": 6
+      },
+      {
+        "player": {
+          "id": 249452,
+          "best_identifier": "Grant K"
+        },
+        "user_event_status": {
+          "id": 2921664,
+          "matches_won": 1,
+          "matches_drawn": 0,
+          "matches_lost": 1,
+          "total_match_points": 3,
+          "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26",
+          "registration_status": "COMPLETE",
+          "best_identifier": "Grant K",
+          "user": {
+            "id": 249452,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 2,
+        "id": 249452,
+        "rank": 2,
+        "record": "1-1-0",
+        "match_record": "1-1-0",
+        "match_points": 3,
+        "opponent_match_win_percentage": 0.75,
+        "game_win_percentage": 0.4,
+        "opponent_game_win_percentage": 0.8,
+        "points": 3
+      },
+      {
+        "player": {
+          "id": 68551,
+          "best_identifier": "Cody P"
+        },
+        "user_event_status": {
+          "id": 2921687,
+          "matches_won": 1,
+          "matches_drawn": 0,
+          "matches_lost": 1,
+          "total_match_points": 3,
+          "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26",
+          "registration_status": "COMPLETE",
+          "best_identifier": "Jak Roto",
+          "user": {
+            "id": 68551,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 2,
+        "id": 68551,
+        "rank": 3,
+        "record": "1-1-0",
+        "match_record": "1-1-0",
+        "match_points": 3,
+        "opponent_match_win_percentage": 0.415,
+        "game_win_percentage": 0.6,
+        "opponent_game_win_percentage": 0.365,
+        "points": 3
+      },
+      {
+        "player": {
+          "id": 220062,
+          "best_identifier": "Ruby Guest R"
+        },
+        "user_event_status": {
+          "id": 2921685,
+          "matches_won": 0,
+          "matches_drawn": 0,
+          "matches_lost": 2,
+          "total_match_points": 0,
+          "full_profile_picture_url": null,
+          "registration_status": "COMPLETE",
+          "best_identifier": "Ruby Guest R",
+          "user": {
+            "id": 220062,
+            "pronouns": null,
+            "country_code": null
+          },
+          "deck_defining_card": null
+        },
+        "round_number": 2,
+        "id": 220062,
+        "rank": 4,
+        "record": "0-2-0",
+        "match_record": "0-2-0",
+        "match_points": 0,
+        "opponent_match_win_percentage": 0.75,
+        "game_win_percentage": 0.33,
+        "opponent_game_win_percentage": 0.8,
+        "points": 0
+      }
+    ]
+  },
+  "pairings": {
+    "1": [
+      {
+        "id": 4064272,
+        "player_match_relationships": [
+          {
+            "id": 7818088,
+            "player_order": 1,
+            "is_starting_player": false,
+            "player": {
+              "id": 220062,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Ruby Guest R",
+              "game_user_profile_picture_url": null
+            },
+            "user_event_status": {
+              "id": 2921685,
+              "best_identifier": "Ruby Guest R",
+              "registration_status": "COMPLETE",
+              "matches_won": 0,
+              "matches_lost": 2,
+              "matches_drawn": 0,
+              "total_match_points": 0,
+              "user": {
+                "id": 220062,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Ruby Guest R",
+                "game_user_profile_picture_url": null
+              },
+              "deck_defining_card": null
+            }
+          },
+          {
+            "id": 7818089,
+            "player_order": 2,
+            "is_starting_player": false,
+            "player": {
+              "id": 62785,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Paul Y",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26"
+            },
+            "user_event_status": {
+              "id": 2921674,
+              "best_identifier": "ChaskaPaul",
+              "registration_status": "COMPLETE",
+              "matches_won": 2,
+              "matches_lost": 0,
+              "matches_drawn": 0,
+              "total_match_points": 6,
+              "user": {
+                "id": 62785,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Paul Y",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26"
+              },
+              "deck_defining_card": null
+            }
+          }
+        ],
+        "created_at": "2026-04-12T23:08:10+00:00",
+        "updated_at": "2026-04-13T00:13:16+00:00",
+        "table_number": 1,
+        "order": 0,
+        "status": "COMPLETE",
+        "pod_number": null,
+        "match_is_intentional_draw": false,
+        "match_is_unintentional_draw": false,
+        "match_is_bye": false,
+        "match_is_loss": false,
+        "reports_are_in_conflict": false,
+        "games_drawn": 0,
+        "games_won_by_winner": 2,
+        "games_won_by_loser": 0,
+        "is_ghost_match": false,
+        "is_feature_match": false,
+        "deck_check_started": false,
+        "deck_check_completed": false,
+        "time_extension_seconds": 0,
+        "team_event_match": null,
+        "tournament_round": 682066,
+        "reporting_player": null,
+        "winning_player": 62785,
+        "assigned_judge": null,
+        "players": [
+          220062,
+          62785
+        ]
+      },
+      {
+        "id": 4064273,
+        "player_match_relationships": [
+          {
+            "id": 7818090,
+            "player_order": 1,
+            "is_starting_player": false,
+            "player": {
+              "id": 249452,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Grant K",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26"
+            },
+            "user_event_status": {
+              "id": 2921664,
+              "best_identifier": "Grant K",
+              "registration_status": "COMPLETE",
+              "matches_won": 1,
+              "matches_lost": 1,
+              "matches_drawn": 0,
+              "total_match_points": 3,
+              "user": {
+                "id": 249452,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Grant K",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26"
+              },
+              "deck_defining_card": null
+            }
+          },
+          {
+            "id": 7818091,
+            "player_order": 2,
+            "is_starting_player": false,
+            "player": {
+              "id": 68551,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Cody P",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26"
+            },
+            "user_event_status": {
+              "id": 2921687,
+              "best_identifier": "Jak Roto",
+              "registration_status": "COMPLETE",
+              "matches_won": 1,
+              "matches_lost": 1,
+              "matches_drawn": 0,
+              "total_match_points": 3,
+              "user": {
+                "id": 68551,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Cody P",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124904Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=82e73ed924811252d6e1d5936ce4a870aa2ad68cc98a7c54336d1c66015536d51715ced99b417c39378a11f196112f41158b756d6fd9780d6915ca16e6c7decaa7d0974b9f507d2d3daf9930e4bf2ddba28d58c4ec8f9cd64c301747921110ae132163b322c45610c48e38e71541e8782bf3ff1b612a5c20d0521618e85b84b4bd1f891f92d2475788b139b3d20837ba4445b20e3d31c04d886cbd0d4bb3ca6cd6c819f6a5f40ac1ef8c5ef89079d732e101da270944cf9a1dd133c407867035f1e9f8c3102010aa6f95267cdf51b16cc3bc1f3487548c626ef9d59cdfdd9b261eb4a8d3a3a0210f694b8d2bcf4722788c6c208e92f1f99e7b17bf6063e3fe26"
+              },
+              "deck_defining_card": null
+            }
+          }
+        ],
+        "created_at": "2026-04-12T23:08:10+00:00",
+        "updated_at": "2026-04-13T00:13:21+00:00",
+        "table_number": 2,
+        "order": 1,
+        "status": "COMPLETE",
+        "pod_number": null,
+        "match_is_intentional_draw": false,
+        "match_is_unintentional_draw": false,
+        "match_is_bye": false,
+        "match_is_loss": false,
+        "reports_are_in_conflict": false,
+        "games_drawn": 0,
+        "games_won_by_winner": 2,
+        "games_won_by_loser": 1,
+        "is_ghost_match": false,
+        "is_feature_match": false,
+        "deck_check_started": false,
+        "deck_check_completed": false,
+        "time_extension_seconds": 0,
+        "team_event_match": null,
+        "tournament_round": 682066,
+        "reporting_player": null,
+        "winning_player": 249452,
+        "assigned_judge": null,
+        "players": [
+          249452,
+          68551
+        ]
+      }
+    ],
+    "2": [
+      {
+        "id": 4065292,
+        "player_match_relationships": [
+          {
+            "id": 7820036,
+            "player_order": 1,
+            "is_starting_player": false,
+            "player": {
+              "id": 62785,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Paul Y",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+            },
+            "user_event_status": {
+              "id": 2921674,
+              "best_identifier": "ChaskaPaul",
+              "registration_status": "COMPLETE",
+              "matches_won": 2,
+              "matches_lost": 0,
+              "matches_drawn": 0,
+              "total_match_points": 6,
+              "user": {
+                "id": 62785,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Paul Y",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+              },
+              "deck_defining_card": null
+            }
+          },
+          {
+            "id": 7820037,
+            "player_order": 2,
+            "is_starting_player": false,
+            "player": {
+              "id": 249452,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Grant K",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+            },
+            "user_event_status": {
+              "id": 2921664,
+              "best_identifier": "Grant K",
+              "registration_status": "COMPLETE",
+              "matches_won": 1,
+              "matches_lost": 1,
+              "matches_drawn": 0,
+              "total_match_points": 3,
+              "user": {
+                "id": 249452,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Grant K",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+              },
+              "deck_defining_card": null
+            }
+          }
+        ],
+        "created_at": "2026-04-13T00:13:42+00:00",
+        "updated_at": "2026-04-13T01:02:08+00:00",
+        "table_number": 1,
+        "order": 0,
+        "status": "COMPLETE",
+        "pod_number": null,
+        "match_is_intentional_draw": false,
+        "match_is_unintentional_draw": false,
+        "match_is_bye": false,
+        "match_is_loss": false,
+        "reports_are_in_conflict": false,
+        "games_drawn": 0,
+        "games_won_by_winner": 2,
+        "games_won_by_loser": 0,
+        "is_ghost_match": false,
+        "is_feature_match": false,
+        "deck_check_started": false,
+        "deck_check_completed": false,
+        "time_extension_seconds": 0,
+        "team_event_match": null,
+        "tournament_round": 682067,
+        "reporting_player": null,
+        "winning_player": 62785,
+        "assigned_judge": null,
+        "players": [
+          62785,
+          249452
+        ]
+      },
+      {
+        "id": 4065293,
+        "player_match_relationships": [
+          {
+            "id": 7820038,
+            "player_order": 1,
+            "is_starting_player": false,
+            "player": {
+              "id": 220062,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Ruby Guest R",
+              "game_user_profile_picture_url": null
+            },
+            "user_event_status": {
+              "id": 2921685,
+              "best_identifier": "Ruby Guest R",
+              "registration_status": "COMPLETE",
+              "matches_won": 0,
+              "matches_lost": 2,
+              "matches_drawn": 0,
+              "total_match_points": 0,
+              "user": {
+                "id": 220062,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Ruby Guest R",
+                "game_user_profile_picture_url": null
+              },
+              "deck_defining_card": null
+            }
+          },
+          {
+            "id": 7820039,
+            "player_order": 2,
+            "is_starting_player": false,
+            "player": {
+              "id": 68551,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Cody P",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+            },
+            "user_event_status": {
+              "id": 2921687,
+              "best_identifier": "Jak Roto",
+              "registration_status": "COMPLETE",
+              "matches_won": 1,
+              "matches_lost": 1,
+              "matches_drawn": 0,
+              "total_match_points": 3,
+              "user": {
+                "id": 68551,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Cody P",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+              },
+              "deck_defining_card": null
+            }
+          }
+        ],
+        "created_at": "2026-04-13T00:13:42+00:00",
+        "updated_at": "2026-04-13T01:07:39+00:00",
+        "table_number": 2,
+        "order": 1,
+        "status": "COMPLETE",
+        "pod_number": null,
+        "match_is_intentional_draw": false,
+        "match_is_unintentional_draw": false,
+        "match_is_bye": false,
+        "match_is_loss": false,
+        "reports_are_in_conflict": false,
+        "games_drawn": 0,
+        "games_won_by_winner": 2,
+        "games_won_by_loser": 0,
+        "is_ghost_match": false,
+        "is_feature_match": false,
+        "deck_check_started": false,
+        "deck_check_completed": false,
+        "time_extension_seconds": 0,
+        "team_event_match": null,
+        "tournament_round": 682067,
+        "reporting_player": null,
+        "winning_player": 68551,
+        "assigned_judge": null,
+        "players": [
+          220062,
+          68551
+        ]
+      }
+    ],
+    "3": [
+      {
+        "id": 4065820,
+        "player_match_relationships": [
+          {
+            "id": 7821051,
+            "player_order": 1,
+            "is_starting_player": false,
+            "player": {
+              "id": 68551,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Cody P",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+            },
+            "user_event_status": {
+              "id": 2921687,
+              "best_identifier": "Jak Roto",
+              "registration_status": "COMPLETE",
+              "matches_won": 1,
+              "matches_lost": 1,
+              "matches_drawn": 0,
+              "total_match_points": 3,
+              "user": {
+                "id": 68551,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Cody P",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+              },
+              "deck_defining_card": null
+            }
+          },
+          {
+            "id": 7821052,
+            "player_order": 2,
+            "is_starting_player": false,
+            "player": {
+              "id": 62785,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Paul Y",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+            },
+            "user_event_status": {
+              "id": 2921674,
+              "best_identifier": "ChaskaPaul",
+              "registration_status": "COMPLETE",
+              "matches_won": 2,
+              "matches_lost": 0,
+              "matches_drawn": 0,
+              "total_match_points": 6,
+              "user": {
+                "id": 62785,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Paul Y",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+              },
+              "deck_defining_card": null
+            }
+          }
+        ],
+        "created_at": "2026-04-13T01:11:07+00:00",
+        "updated_at": "2026-04-13T01:11:07+00:00",
+        "table_number": 1,
+        "order": 0,
+        "status": "IN_PROGRESS",
+        "pod_number": null,
+        "match_is_intentional_draw": false,
+        "match_is_unintentional_draw": false,
+        "match_is_bye": false,
+        "match_is_loss": false,
+        "reports_are_in_conflict": false,
+        "games_drawn": null,
+        "games_won_by_winner": null,
+        "games_won_by_loser": null,
+        "is_ghost_match": false,
+        "is_feature_match": false,
+        "deck_check_started": false,
+        "deck_check_completed": false,
+        "time_extension_seconds": 0,
+        "team_event_match": null,
+        "tournament_round": 682068,
+        "reporting_player": null,
+        "winning_player": null,
+        "assigned_judge": null,
+        "players": [
+          68551,
+          62785
+        ]
+      },
+      {
+        "id": 4065821,
+        "player_match_relationships": [
+          {
+            "id": 7821053,
+            "player_order": 1,
+            "is_starting_player": false,
+            "player": {
+              "id": 220062,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Ruby Guest R",
+              "game_user_profile_picture_url": null
+            },
+            "user_event_status": {
+              "id": 2921685,
+              "best_identifier": "Ruby Guest R",
+              "registration_status": "COMPLETE",
+              "matches_won": 0,
+              "matches_lost": 2,
+              "matches_drawn": 0,
+              "total_match_points": 0,
+              "user": {
+                "id": 220062,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Ruby Guest R",
+                "game_user_profile_picture_url": null
+              },
+              "deck_defining_card": null
+            }
+          },
+          {
+            "id": 7821054,
+            "player_order": 2,
+            "is_starting_player": false,
+            "player": {
+              "id": 249452,
+              "pronouns": null,
+              "country_code": null,
+              "best_identifier": "Grant K",
+              "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+            },
+            "user_event_status": {
+              "id": 2921664,
+              "best_identifier": "Grant K",
+              "registration_status": "COMPLETE",
+              "matches_won": 1,
+              "matches_lost": 1,
+              "matches_drawn": 0,
+              "total_match_points": 3,
+              "user": {
+                "id": 249452,
+                "pronouns": null,
+                "country_code": null,
+                "best_identifier": "Grant K",
+                "game_user_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124905Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=74f25f385e477d1cb406c444fd5b2d54d8549d9a2c726f14f05ac32624bfbf315121edb2ef9652cac3d6ec9248e9be6a99dc50a484f4e570e73260cb7f26da3f83ad5f4f36107b1ce4479a2fb132f53c5689ecd17a1ff57e71449e9508177ffe6308c245abd3e5a64127364241eb363c393ffd5a440c27a5256dc08adb663255bb74a966a6f73162e30e601b85d5a76ad54ee8b4b535408a86fe456ecc374b50be5e73c87fe9c59e232904203253c073760a4333d07688a41b986006c0809798dd9dcf0b26619eee9a25fd61b4088760e92fea3fc01874d2660405751639041ee00d502820a4b3015daa8f30ee954d8cd13261798ff93499f0e8979a73ca9c6e"
+              },
+              "deck_defining_card": null
+            }
+          }
+        ],
+        "created_at": "2026-04-13T01:11:07+00:00",
+        "updated_at": "2026-04-13T01:11:07+00:00",
+        "table_number": 2,
+        "order": 1,
+        "status": "IN_PROGRESS",
+        "pod_number": null,
+        "match_is_intentional_draw": false,
+        "match_is_unintentional_draw": false,
+        "match_is_bye": false,
+        "match_is_loss": false,
+        "reports_are_in_conflict": false,
+        "games_drawn": null,
+        "games_won_by_winner": null,
+        "games_won_by_loser": null,
+        "is_ghost_match": false,
+        "is_feature_match": false,
+        "deck_check_started": false,
+        "deck_check_completed": false,
+        "time_extension_seconds": 0,
+        "team_event_match": null,
+        "tournament_round": 682068,
+        "reporting_player": null,
+        "winning_player": null,
+        "assigned_judge": null,
+        "players": [
+          220062,
+          249452
+        ]
+      }
+    ]
+  },
+  "roster": [
+    {
+      "id": 2921687,
+      "user": {
+        "id": 68551,
+        "best_identifier": "Cody P",
+        "pronouns": null,
+        "country_code": null
+      },
+      "registration_status": "COMPLETE",
+      "special_user_identifier": "Cody P",
+      "best_identifier": "Jak Roto",
+      "matches_won": 1,
+      "matches_lost": 1,
+      "matches_drawn": 0,
+      "total_match_points": 3,
+      "final_place_in_standings": null,
+      "registration_completed_datetime": "2026-04-12T23:03:53+00:00",
+      "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124903Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=88b1602600ea47824b771fbd334fcb8075c1f595b53311bd8e23154a9d44fac49b950e0759331f03ab5132c7c9fd3e8efe0ac8007d3da2aece0c327a6e18e7543b90b90dd2ea49a2030b30fc3de90bef308ab5468a0b6013223b4523eaa9b8c540f18d55ce194ee7dcfb97375a46d472628e00e2e7ae918519b85d0f19f32aafa58e8196a02c1e2faa7a28b63b2d04c709b2c504571cd7098b9be17ec79b4069a70967a106e6404c8f16806cb753e2bdb2b73ee036c8bc25db42e0459d6724694cff5b00b0a186a0f3031174cc68d84230a25fd50e659c65aa7c92e0b6607fa22f3ae9701cddd749604d15fe1a9e797cb1e0dbbb1098ea419dad68afc1cebc48",
+      "deck_id": null
+    },
+    {
+      "id": 2921664,
+      "user": {
+        "id": 249452,
+        "best_identifier": "Grant K",
+        "pronouns": null,
+        "country_code": null
+      },
+      "registration_status": "COMPLETE",
+      "special_user_identifier": "Grant K",
+      "best_identifier": "Grant K",
+      "matches_won": 1,
+      "matches_lost": 1,
+      "matches_drawn": 0,
+      "total_match_points": 3,
+      "final_place_in_standings": null,
+      "registration_completed_datetime": "2026-04-12T23:00:05+00:00",
+      "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124903Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=88b1602600ea47824b771fbd334fcb8075c1f595b53311bd8e23154a9d44fac49b950e0759331f03ab5132c7c9fd3e8efe0ac8007d3da2aece0c327a6e18e7543b90b90dd2ea49a2030b30fc3de90bef308ab5468a0b6013223b4523eaa9b8c540f18d55ce194ee7dcfb97375a46d472628e00e2e7ae918519b85d0f19f32aafa58e8196a02c1e2faa7a28b63b2d04c709b2c504571cd7098b9be17ec79b4069a70967a106e6404c8f16806cb753e2bdb2b73ee036c8bc25db42e0459d6724694cff5b00b0a186a0f3031174cc68d84230a25fd50e659c65aa7c92e0b6607fa22f3ae9701cddd749604d15fe1a9e797cb1e0dbbb1098ea419dad68afc1cebc48",
+      "deck_id": null
+    },
+    {
+      "id": 2921674,
+      "user": {
+        "id": 62785,
+        "best_identifier": "Paul Y",
+        "pronouns": null,
+        "country_code": null
+      },
+      "registration_status": "COMPLETE",
+      "special_user_identifier": "Paul Y",
+      "best_identifier": "ChaskaPaul",
+      "matches_won": 2,
+      "matches_lost": 0,
+      "matches_drawn": 0,
+      "total_match_points": 6,
+      "final_place_in_standings": null,
+      "registration_completed_datetime": "2026-04-12T23:01:28+00:00",
+      "full_profile_picture_url": "https://storage.googleapis.com/spicerack_media/game_images/1_disney-lorcana/profile/1-IlluminaryGoldIconRoyalPurple.png?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=storages-service-account%40counterbalance-381319.iam.gserviceaccount.com%2F20260413%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260413T124903Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&X-Goog-Signature=88b1602600ea47824b771fbd334fcb8075c1f595b53311bd8e23154a9d44fac49b950e0759331f03ab5132c7c9fd3e8efe0ac8007d3da2aece0c327a6e18e7543b90b90dd2ea49a2030b30fc3de90bef308ab5468a0b6013223b4523eaa9b8c540f18d55ce194ee7dcfb97375a46d472628e00e2e7ae918519b85d0f19f32aafa58e8196a02c1e2faa7a28b63b2d04c709b2c504571cd7098b9be17ec79b4069a70967a106e6404c8f16806cb753e2bdb2b73ee036c8bc25db42e0459d6724694cff5b00b0a186a0f3031174cc68d84230a25fd50e659c65aa7c92e0b6607fa22f3ae9701cddd749604d15fe1a9e797cb1e0dbbb1098ea419dad68afc1cebc48",
+      "deck_id": null
+    },
+    {
+      "id": 2921685,
+      "user": {
+        "id": 220062,
+        "best_identifier": "Ruby Guest R",
+        "pronouns": null,
+        "country_code": null
+      },
+      "registration_status": "COMPLETE",
+      "special_user_identifier": "Ruby Guest R",
+      "best_identifier": "Ruby Guest R",
+      "matches_won": 0,
+      "matches_lost": 2,
+      "matches_drawn": 0,
+      "total_match_points": 0,
+      "final_place_in_standings": null,
+      "registration_completed_datetime": "2026-04-12T23:03:42+00:00",
+      "full_profile_picture_url": null,
+      "deck_id": null
+    }
+  ],
+  "scrapedAt": "2026-04-13T12:49:06.032Z"
+}
