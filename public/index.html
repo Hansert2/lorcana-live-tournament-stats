@@ -551,6 +551,62 @@
       .event-meta-cell:nth-child(n+3) { border-top: 1px solid var(--border); }
       .pairings-grid { grid-template-columns: 1fr; }
     }
+
+    /* ── Player spotlight modal ───────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; padding: 1rem;
+    }
+    .spotlight-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      width: 100%; max-width: 680px;
+      max-height: 85vh;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .spotlight-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0; gap: 1rem;
+    }
+    .spotlight-title { flex: 1; }
+    .spotlight-tag { font-size: 1.05rem; font-weight: 600; }
+    .spotlight-real-name { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .spotlight-summary {
+      display: flex; gap: 1rem; align-items: center;
+      margin-top: 0.5rem; flex-wrap: wrap;
+    }
+    .spotlight-close {
+      background: none; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 1.3rem; padding: 0.1rem;
+      line-height: 1; flex-shrink: 0;
+    }
+    .spotlight-close:hover { color: var(--text); }
+    .spotlight-body { overflow-y: auto; flex: 1; }
+    .spotlight-section { border-bottom: 1px solid var(--border); }
+    .spotlight-section:last-child { border-bottom: none; }
+    .spotlight-section-title {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      padding: 0.75rem 1.25rem 0.5rem;
+    }
+
+    /* ── Clickable player names ───────────────────────────────────────── */
+    .player-link { cursor: pointer; }
+    .player-link:hover { color: var(--gold); text-decoration: underline; text-decoration-color: var(--gold-dim); }
+
+    /* ── Head-to-head on pairing cards ───────────────────────────────── */
+    .pairing-h2h {
+      font-size: 0.65rem; color: var(--gold);
+      border-top: 1px dashed var(--border);
+      padding: 0.3rem 0 0.1rem;
+      opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -749,6 +805,7 @@ function render(keepTab = false) {
     (d.displayStatus === 'inProgress' || d.eventStatus === 'IN_PROGRESS') ? '' : 'none';
 
   renderEventHeader(d);
+  buildPlayerIndex();
 
   // Collect available rounds from standings + pairings
   const allRoundNums = new Set([
@@ -847,6 +904,7 @@ function renderStandings() {
 
   rows.forEach((row, i) => {
     const rank = row.rank ?? (i + 1);
+    const uid  = row.player?.id ?? row.id;
     // Prefer the player tag (user_event_status.best_identifier) over the real name
     const name = row.user_event_status?.best_identifier ?? row.player?.best_identifier ?? '—';
     // match_record is the round-specific snapshot; record reflects current live data
@@ -865,7 +923,7 @@ function renderStandings() {
         </div>
       </td>
       <td>
-        <div class="player-name">${esc(name)}</div>
+        <div class="player-name player-link" onclick="openPlayerSpotlight(${uid})">${esc(name)}</div>
       </td>
       <td class="num">
         <span class="record-chip">
@@ -900,6 +958,17 @@ function renderPairings() {
     const p1       = pmrs[0];
     const p2       = pmrs[1];
     const finished = match.status === 'COMPLETE';
+    const id1      = p1?.player?.id;
+    const id2      = p2?.player?.id;
+
+    // Check if these two players have met in a previous round
+    const prevMeetings = getPreviousMeetings(id1, id2)
+      .filter(m => m.round !== pairingsRound);
+    const h2hHtml = prevMeetings.length > 0
+      ? `<div class="pairing-h2h">Previously met: ${prevMeetings.map(m =>
+          `R${m.round}${m.result ? ' · ' + m.result.label : ''}`
+        ).join(', ')}</div>`
+      : '';
 
     const card = document.createElement('div');
     card.className = 'pairing-card';
@@ -916,6 +985,7 @@ function renderPairings() {
         ${renderPairingPlayer(p1, match)}
         <div class="pairing-vs">vs</div>
         ${renderPairingPlayer(p2, match)}
+        ${h2hHtml}
       </div>
     `;
     grid.appendChild(card);
@@ -936,10 +1006,11 @@ function renderPairingPlayer(pmr, match) {
 
   // Dim the loser's name slightly
   const nameStyle = result?.cls === 'loss' ? ' style="opacity:0.5"' : '';
+  const clickAttr = playerId != null ? ` onclick="openPlayerSpotlight(${playerId})"` : '';
 
   return `
     <div class="pairing-player">
-      <span class="pairing-player-name"${nameStyle}>${esc(name)}</span>
+      <span class="pairing-player-name${playerId != null ? ' player-link' : ''}"${nameStyle}${clickAttr}>${esc(name)}</span>
       ${resultHtml}
     </div>
   `;
@@ -1008,8 +1079,10 @@ function filterRoster() {
                  : r.registration_status === 'DROPPED'  ? 'dropped' : 'pending';
     const initials = name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
 
+    const uid  = r.user?.id;
     const card = document.createElement('div');
-    card.className = 'roster-card';
+    card.className = 'roster-card' + (uid != null ? ' player-link' : '');
+    if (uid != null) card.addEventListener('click', () => openPlayerSpotlight(uid));
     card.innerHTML = `
       <div class="avatar-placeholder">${esc(initials)}</div>
       <div class="roster-info">
@@ -1089,6 +1162,201 @@ function esc(str) {
   return String(str ?? '')
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;');
+}
+
+// ─── Player index ─────────────────────────────────────────────────────────────
+let playerIndex = new Map(); // userId → { tag, accountName, userId, matchHistory[], standingsHistory[] }
+
+function buildPlayerIndex() {
+  playerIndex = new Map();
+
+  // Seed from roster (r.user.id is the canonical user ID)
+  for (const r of eventData.roster ?? []) {
+    const uid = r.user?.id;
+    if (uid == null) continue;
+    playerIndex.set(uid, {
+      tag:         r.best_identifier || r.user?.best_identifier || '?',
+      accountName: r.user?.best_identifier || '',
+      userId:      uid,
+      rosterEntry: r,
+      matchHistory:     [],
+      standingsHistory: [],
+    });
+  }
+
+  // Add standings rows (row.player.id === user ID)
+  for (const [roundStr, rows] of Object.entries(eventData.standings ?? {})) {
+    const round = Number(roundStr);
+    for (const row of rows) {
+      const uid = row.player?.id ?? row.id;
+      if (uid == null) continue;
+      if (!playerIndex.has(uid)) {
+        playerIndex.set(uid, {
+          tag:         row.user_event_status?.best_identifier ?? row.player?.best_identifier ?? '?',
+          accountName: row.player?.best_identifier ?? '',
+          userId:      uid,
+          matchHistory:     [],
+          standingsHistory: [],
+        });
+      }
+      playerIndex.get(uid).standingsHistory.push({ round, row });
+    }
+  }
+
+  // Build match history from pairings
+  for (const [roundStr, matches] of Object.entries(eventData.pairings ?? {})) {
+    const round = Number(roundStr);
+    for (const match of matches) {
+      const pmrs = match.player_match_relationships ?? [];
+      const p1 = pmrs[0], p2 = pmrs[1];
+      const id1   = p1?.player?.id;
+      const id2   = p2?.player?.id ?? null;
+      const name1 = p1 ? (p1.user_event_status?.best_identifier ?? p1.player?.best_identifier ?? '?') : '?';
+      const name2 = p2 ? (p2.user_event_status?.best_identifier ?? p2.player?.best_identifier ?? 'BYE') : 'BYE';
+
+      if (id1 != null) {
+        if (!playerIndex.has(id1)) playerIndex.set(id1, { tag: name1, accountName: '', userId: id1, matchHistory: [], standingsHistory: [] });
+        playerIndex.get(id1).matchHistory.push({ round, opponentId: id2, opponentName: name2, result: getResult(id1, match), table: match.table_number, match });
+      }
+      if (id2 != null) {
+        if (!playerIndex.has(id2)) playerIndex.set(id2, { tag: name2, accountName: '', userId: id2, matchHistory: [], standingsHistory: [] });
+        playerIndex.get(id2).matchHistory.push({ round, opponentId: id1, opponentName: name1, result: getResult(id2, match), table: match.table_number, match });
+      }
+    }
+  }
+}
+
+// ─── Head-to-head lookup ──────────────────────────────────────────────────────
+function getPreviousMeetings(id1, id2) {
+  if (!id1 || !id2) return [];
+  const meetings = [];
+  for (const [roundStr, matches] of Object.entries(eventData.pairings ?? {})) {
+    const round = Number(roundStr);
+    for (const match of matches) {
+      const ids = (match.player_match_relationships ?? []).map(p => p.player?.id);
+      if (ids.includes(id1) && ids.includes(id2)) {
+        meetings.push({ round, result: getResult(id1, match) });
+      }
+    }
+  }
+  return meetings;
+}
+
+// ─── Player spotlight modal ───────────────────────────────────────────────────
+function openPlayerSpotlight(userId) {
+  const player = playerIndex.get(userId);
+  if (!player) return;
+
+  closePlayerSpotlight();
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'modal-backdrop';
+  backdrop.id = 'player-spotlight';
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closePlayerSpotlight(); });
+
+  // Summary record — prefer live roster data, fall back to latest standings row
+  const r = player.rosterEntry;
+  const latestStandings = [...player.standingsHistory].sort((a, b) => b.round - a.round)[0]?.row;
+  const wins   = r?.matches_won   ?? 0;
+  const losses = r?.matches_lost  ?? 0;
+  const draws  = r?.matches_drawn ?? 0;
+  const pts    = r?.total_match_points ?? latestStandings?.points ?? latestStandings?.match_points ?? 0;
+
+  // Tiebreaker trajectory
+  const trajRows = [...player.standingsHistory]
+    .sort((a, b) => a.round - b.round)
+    .map(({ round, row }) => `
+      <tr>
+        <td>R${round}</td>
+        <td><span class="record-chip">
+          <span class="w">${(row.record || row.match_record || '0-0').split('-')[0]}</span>-<span class="l">${(row.record || row.match_record || '0-0').split('-')[1]}</span>
+        </span></td>
+        <td class="num">${row.points ?? row.match_points ?? '—'}</td>
+        <td class="num">${row.rank ?? '—'}</td>
+        <td class="num">${fmtPct(row.opponent_match_win_percentage)}</td>
+        <td class="num">${fmtPct(row.game_win_percentage)}</td>
+        <td class="num">${fmtPct(row.opponent_game_win_percentage)}</td>
+      </tr>
+    `).join('');
+
+  // Match history
+  const matchRows = [...player.matchHistory]
+    .sort((a, b) => a.round - b.round)
+    .map(({ round, opponentId, opponentName, result, table }) => {
+      const resultHtml = result
+        ? `<span class="result-badge ${result.cls}">${result.label}</span>`
+        : '<span style="color:var(--text-faint)">—</span>';
+      const oppHtml = opponentId != null
+        ? `<span class="player-link" onclick="openPlayerSpotlight(${opponentId})">${esc(opponentName)}</span>`
+        : esc(opponentName);
+      return `
+        <tr>
+          <td>R${round}</td>
+          <td>${table != null ? 'T' + table : '—'}</td>
+          <td>${oppHtml}</td>
+          <td>${resultHtml}</td>
+        </tr>
+      `;
+    }).join('');
+
+  const modal = document.createElement('div');
+  modal.className = 'spotlight-modal';
+  modal.innerHTML = `
+    <div class="spotlight-header">
+      <div class="spotlight-title">
+        <div class="spotlight-tag">${esc(player.tag)}</div>
+        ${player.accountName && player.accountName !== player.tag
+          ? `<div class="spotlight-real-name">${esc(player.accountName)}</div>`
+          : ''}
+        <div class="spotlight-summary">
+          <span class="record-chip">
+            <span class="w">${wins}</span>-<span class="l">${losses}</span>${draws > 0 ? '-' + draws : ''}
+          </span>
+          <span style="font-size:0.8rem;color:var(--text-muted)">${pts} pts</span>
+        </div>
+      </div>
+      <button class="spotlight-close" onclick="closePlayerSpotlight()">✕</button>
+    </div>
+    <div class="spotlight-body">
+      ${trajRows ? `
+        <div class="spotlight-section">
+          <div class="spotlight-section-title">Tiebreaker Trajectory</div>
+          <table class="data-table">
+            <thead><tr>
+              <th>Round</th><th>Record</th><th class="num">Pts</th><th class="num">Rank</th>
+              <th class="num">OMW%</th><th class="num">GW%</th><th class="num">OGW%</th>
+            </tr></thead>
+            <tbody>${trajRows}</tbody>
+          </table>
+        </div>
+      ` : ''}
+      ${matchRows ? `
+        <div class="spotlight-section">
+          <div class="spotlight-section-title">Match History</div>
+          <table class="data-table">
+            <thead><tr>
+              <th>Round</th><th>Table</th><th>Opponent</th><th>Result</th>
+            </tr></thead>
+            <tbody>${matchRows}</tbody>
+          </table>
+        </div>
+      ` : '<div class="empty-state">No match history available</div>'}
+    </div>
+  `;
+
+  backdrop.appendChild(modal);
+  document.body.appendChild(backdrop);
+  document.addEventListener('keydown', escListener);
+}
+
+function escListener(e) {
+  if (e.key === 'Escape') closePlayerSpotlight();
+}
+
+function closePlayerSpotlight() {
+  const el = document.getElementById('player-spotlight');
+  if (el) el.remove();
+  document.removeEventListener('keydown', escListener);
 }
 
 // ─── Enter key on input ───────────────────────────────────────────────────────
