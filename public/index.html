@@ -841,6 +841,36 @@ function render(keepTab = false) {
   renderRoster();
 }
 
+function buildRoundLabel(d) {
+  const phases = d.phases ?? [];
+  const cur = d.currentRound;
+
+  if (phases.length <= 1) {
+    // Single-phase event: simple "X of Y" display
+    const total = phases[0]?.totalRounds ?? d.numberOfRounds ?? '?';
+    return cur ? `${cur.roundNumber} of ${total}` : (total ? `– / ${total}` : '–');
+  }
+
+  // Multi-phase: show per-phase progress (e.g. "Swiss 4/4 · Top Cut R2/4")
+  return phases.map((phase) => {
+    const total = phase.totalRounds ?? '?';
+    const phaseRoundNums = (phase.rounds ?? []).map((r) => r.round_number);
+    const done = (phase.rounds ?? []).filter((r) => r.status !== 'UPCOMING').length;
+    const isActive = cur && phaseRoundNums.includes(cur.roundNumber);
+
+    const t = (phase.roundType || '').toUpperCase();
+    const label = t === 'SWISS' ? 'Swiss'
+      : (t.includes('ELIM') || t.includes('CUT') || t.includes('TOP')) ? 'Top Cut'
+      : (phase.name || phase.roundType || 'Phase');
+
+    if (isActive) {
+      const posInPhase = phaseRoundNums.indexOf(cur.roundNumber) + 1;
+      return total !== '?' ? `${label} R${posInPhase}/${total}` : `${label} R${posInPhase}`;
+    }
+    return total !== '?' ? `${label} ${done}/${total}` : `${label} ${done}`;
+  }).join(' · ');
+}
+
 function renderEventHeader(d) {
   document.getElementById('ev-title').textContent = d.name || `Event #${d.eventId}`;
 
@@ -862,17 +892,16 @@ function renderEventHeader(d) {
   if (statusLabel) badgesEl.appendChild(makeBadge(statusLabel, statusCls));
   if (d.eventType)   badgesEl.appendChild(makeBadge(d.eventType.replace(/_/g,' ')));
   if (d.eventFormat && d.eventFormat !== 'OTHER') badgesEl.appendChild(makeBadge(d.eventFormat));
-  if (d.phases?.[0]?.roundType) badgesEl.appendChild(makeBadge(d.phases[0].roundType));
+  if (d.phases?.length === 1 && d.phases[0]?.roundType) badgesEl.appendChild(makeBadge(d.phases[0].roundType));
 
   // Meta cells
   const cur = d.currentRound;
-  const totalR = d.phases?.[0]?.totalRounds ?? d.numberOfRounds ?? '?';
   const metaEl = document.getElementById('ev-meta');
   metaEl.innerHTML = '';
   const metas = [
-    ['Players',   `${d.playerCount}${d.capacity ? ' / ' + d.capacity : ''}`],
-    ['Round',     cur ? `${cur.roundNumber} of ${totalR}` : (totalR ? `– / ${totalR}` : '–')],
-    ['Format',    d.gameType === 'LORCANA' ? 'Lorcana TCG' : (d.gameType || '–')],
+    ['Players',   `${d.playerCount}${d.capacity && d.capacity !== d.playerCount ? ' / ' + d.capacity : ''}`],
+    ['Round',     buildRoundLabel(d)],
+    ['Format',    d.gameplayFormat || fmtEventFormat(d.eventFormat) || (d.gameType === 'LORCANA' ? 'Lorcana TCG' : (d.gameType || '–'))],
     ['Date',      d.startDatetime ? fmtDate(d.startDatetime) : '–'],
     ['Location',  d.timezone || '–'],
   ];
@@ -1149,6 +1178,18 @@ function hideError() {
 }
 
 // ─── Formatters ───────────────────────────────────────────────────────────────
+function fmtEventFormat(fmt) {
+  if (!fmt || fmt === 'OTHER') return '';
+  const labels = {
+    CORE_CONSTRUCTED:     'Core Constructed',
+    INFINITY_CONSTRUCTED: 'Infinity Constructed',
+    SEALED:               'Sealed',
+    DRAFT:                'Draft',
+    TEAM_SEALED:          'Team Sealed',
+  };
+  return labels[fmt] ?? fmt.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 /** Convert a 2-letter ISO country code to a flag emoji, or '' if unavailable. */
 function countryFlag(code) {
   if (!code || code.length !== 2) return '';
@@ -1275,21 +1316,32 @@ function openPlayerSpotlight(userId) {
   const pts    = r?.total_match_points ?? latestStandings?.points ?? latestStandings?.match_points ?? 0;
 
   // Tiebreaker trajectory
+  // Build cumulative record per round from match history (standings rows always show final record)
   const trajRows = [...player.standingsHistory]
     .sort((a, b) => a.round - b.round)
-    .map(({ round, row }) => `
+    .map(({ round, row }) => {
+      // Count results through this round
+      let w = 0, l = 0, d = 0;
+      for (const { round: r, result } of player.matchHistory) {
+        if (r > round) continue;
+        if (!result) continue;
+        if (result.cls === 'win')  w++;
+        else if (result.cls === 'loss') l++;
+        else if (result.cls === 'draw') d++;
+      }
+      const recordHtml = `<span class="record-chip"><span class="w">${w}</span>-<span class="l">${l}</span>${d > 0 ? '-' + d : ''}</span>`;
+      return `
       <tr>
         <td>R${round}</td>
-        <td><span class="record-chip">
-          <span class="w">${(row.record || row.match_record || '0-0').split('-')[0]}</span>-<span class="l">${(row.record || row.match_record || '0-0').split('-')[1]}</span>
-        </span></td>
+        <td>${recordHtml}</td>
         <td class="num">${row.points ?? row.match_points ?? '—'}</td>
         <td class="num">${row.rank ?? '—'}</td>
         <td class="num">${fmtPct(row.opponent_match_win_percentage)}</td>
         <td class="num">${fmtPct(row.game_win_percentage)}</td>
         <td class="num">${fmtPct(row.opponent_game_win_percentage)}</td>
       </tr>
-    `).join('');
+    `;
+    }).join('');
 
   // Match history
   const matchRows = [...player.matchHistory]

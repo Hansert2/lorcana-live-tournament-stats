@@ -176,8 +176,9 @@ async function scrapeEvent(eventId, existingData = null) {
     gameType:       event.game_type,
     eventType:      event.event_type,
     eventFormat:    event.event_format,
+    gameplayFormat: event.gameplay_format?.name ?? null,
     capacity:       event.capacity,
-    playerCount:    event.registered_user_count,
+    playerCount:    roster.length || event.registered_user_count,
     numberOfRounds: event.number_of_rounds,
     tiebreakers:    event.tiebreakers,
     phases: (event.tournament_phases ?? []).map((p) => ({
