@@ -8,6 +8,11 @@ This is a Node.js app that scrapes live Disney Lorcana TCG tournament data from 
 - `server.js` — Express server; wraps the scraper with a 30-second cache
 - `public/index.html` — single-file frontend (vanilla JS, no build step)
 
+Key UI features:
+- Multi-phase round label (`buildRoundLabel`) shows per-phase progress for Swiss + Top Cut events
+- Player spotlight modal tracks cumulative W/L/D from match history (not standings strings)
+- `fmtEventFormat` maps raw API format codes to human-readable labels
+
 ## Running the project
 
 ```bash
@@ -33,7 +38,7 @@ Key endpoints (all relative to the base):
 
 | Endpoint | Notes |
 |---|---|
-| `GET /events/<id>/` | Event metadata, phases, and rounds |
+| `GET /events/<id>/` | Event metadata, phases, and rounds; includes `tournament_phases`, `gameplay_format` |
 | `GET /events/<id>/registrations/` | Paginated roster |
 | `GET /tournament-rounds/<id>/standings/paginated/` | Paginated standings for a round |
 | `GET /tournament-rounds/<id>/matches/` | Pairings (check for `.matches` array first, then fall back to paginated) |

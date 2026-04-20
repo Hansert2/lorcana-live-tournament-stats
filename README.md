@@ -6,6 +6,8 @@ A lightweight Node.js tool for fetching and displaying live standings, pairings,
 
 - Fetches event metadata, roster, standings, and pairings via the public Ravensburger Play API
 - Handles paginated endpoints automatically
+- Multi-phase event support (Swiss + Top Cut) with per-phase round progress display
+- Player spotlight with cumulative W/L/D record and tiebreaker trajectory per round
 - Serves a dark-themed web UI styled to match the Play Hub
 - 30-second in-memory cache to avoid hammering the API during live events
 - CLI mode for one-off data dumps to stdout or a JSON file
@@ -71,6 +73,7 @@ Returns a JSON object with:
 | `startDatetime`, `endDatetime`, `timezone` | Schedule |
 | `eventStatus`, `displayStatus` | Current status |
 | `playerCount`, `capacity`, `numberOfRounds` | Scale |
+| `eventFormat`, `gameplayFormat` | Format (e.g. `SEALED`, `Core Constructed`) |
 | `phases` | Array of tournament phases with rounds |
 | `currentRound` | Highest active or in-progress round |
 | `standings` | Standings keyed by round number |
